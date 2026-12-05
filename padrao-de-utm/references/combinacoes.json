@@ -1,0 +1,350 @@
+{
+  "_leia": "Combinações de UTM que o PROJETO usa, por canal, com o canal do GA4 esperado. Este arquivo é um ponto de partida neutro: ajuste os canais, pares e conteúdos ao seu projeto (campos `canais.ativos` e `dados.padrao_utm` do contexto). Cada par origem+mídia precisa existir na biblioteca (`biblioteca-utm.json`) e cair no canal do GA4 declarado em `canal_ga4` — `scripts/utm.py verificar` confere as duas coisas. Par novo: acrescente primeiro na biblioteca, depois aqui. `padrao: true` é o par que `scripts/utm.py gerar --canal X` usa quando não se passa origem e mídia. Formato e posição do link vão em utm_content, não na mídia: a mídia fica estável para o relatório agrupar.",
+  "versao": "1.0",
+  "importacao_custo_ga4": {
+    "_leia": "Fontes de custo importadas no GA4 (Administrador › Importação de dados), se o projeto usa. O GA4 junta custo e sessão por utm_source + utm_medium + data, com diferença entre maiúsculas e minúsculas; utm_id e utm_campaign são opcionais e recomendados. Os valores abaixo não se editam no GA4 sem recriar a fonte. Os nomes das fontes são exemplos: use os do seu projeto.",
+    "meta_ads_custo_campanhas": {
+      "plataforma": "meta",
+      "origens": {
+        "facebook": "facebook",
+        "instagram": "instagram"
+      },
+      "midia": "paid-social",
+      "utm_id": "ID da campanha na Meta",
+      "utm_campaign": "slug da ação"
+    },
+    "tiktok_ads_custo_campanhas": {
+      "plataforma": "tiktok",
+      "origens": {
+        "tiktok": "tiktok"
+      },
+      "midia": "paid-social",
+      "utm_id": "__CAMPAIGN_ID__",
+      "utm_campaign": "slug da ação"
+    }
+  },
+  "dominios_proprios": [
+    "exemplo.com"
+  ],
+  "campanha": {
+    "padroes": [
+      "aaaa-mm-<acao> (ação pontual: 2026-10-lancamento-produto)",
+      "perene-<acao> (link fixo: perene-link-bio, perene-assinatura-email)",
+      "<serie>-aaaa-mm-dd (edição recorrente: newsletter-2026-10-07)"
+    ],
+    "evitar": [
+      "shop",
+      "shopping",
+      "cross-network"
+    ],
+    "regra": "a mesma ação usa a MESMA campanha em todos os canais; o canal se lê por origem+mídia, nunca pelo nome da campanha"
+  },
+  "termo": "só palavra-chave de busca paga ou segmento de público no formato seg-<slug>; nunca dado pessoal",
+  "canais": {
+    "newsletter": {
+      "pares": [
+        {
+          "origem": "email",
+          "midia": "newsletter",
+          "canal_ga4": "Email",
+          "padrao": true
+        }
+      ],
+      "conteudos": [
+        "botao-principal",
+        "link-texto",
+        "banner",
+        "imagem",
+        "rodape",
+        "ps"
+      ],
+      "campanha_tipica": "newsletter-aaaa-mm-dd"
+    },
+    "email": {
+      "pares": [
+        {
+          "origem": "email",
+          "midia": "promocional",
+          "canal_ga4": "Email",
+          "padrao": true,
+          "uso": "campanha pontual: oferta, lançamento, convite"
+        },
+        {
+          "origem": "email",
+          "midia": "automacao",
+          "canal_ga4": "Email",
+          "uso": "régua automática de nutrição ou boas-vindas"
+        },
+        {
+          "origem": "email",
+          "midia": "transacional",
+          "canal_ga4": "Email",
+          "uso": "pedido, cobrança, acesso ao produto"
+        },
+        {
+          "origem": "email",
+          "midia": "assinatura",
+          "canal_ga4": "Email",
+          "uso": "link fixo na assinatura de e-mail (campanha perene-assinatura-email)"
+        }
+      ],
+      "conteudos": [
+        "botao-principal",
+        "link-texto",
+        "banner",
+        "imagem",
+        "rodape",
+        "assinatura",
+        "ps"
+      ]
+    },
+    "linkedin": {
+      "pares": [
+        {
+          "origem": "linkedin",
+          "midia": "social",
+          "canal_ga4": "Organic Social",
+          "padrao": true,
+          "uso": "post orgânico, perfil pessoal ou página"
+        },
+        {
+          "origem": "linkedin",
+          "midia": "newsletter",
+          "canal_ga4": "Organic Social",
+          "uso": "edição da newsletter do LinkedIn"
+        }
+      ],
+      "conteudos": [
+        "post-texto",
+        "carrossel",
+        "comentario-fixado",
+        "perfil",
+        "link-texto"
+      ]
+    },
+    "instagram": {
+      "pares": [
+        {
+          "origem": "instagram",
+          "midia": "social",
+          "canal_ga4": "Organic Social",
+          "padrao": true,
+          "uso": "feed, story, reels e bio: o formato vai em utm_content"
+        }
+      ],
+      "conteudos": [
+        "link-bio",
+        "story-link",
+        "story-sticker",
+        "post-texto",
+        "carrossel",
+        "reels",
+        "comentario-fixado",
+        "botao-principal",
+        "link-texto"
+      ],
+      "dm_comentario": "DM automática de resposta a comentário (ferramenta de automação): botao-principal no botão nativo, link-texto na reserva em texto"
+    },
+    "facebook": {
+      "fora_do_config": "canal opcional: existe para a página do Facebook (post orgânico e DM automática de resposta a comentário). Inclua só se o projeto usa.",
+      "pares": [
+        {
+          "origem": "facebook",
+          "midia": "social",
+          "canal_ga4": "Organic Social",
+          "padrao": true,
+          "uso": "post orgânico da página e DM (resposta privada a comentário, aberta no Messenger)"
+        }
+      ],
+      "conteudos": [
+        "post-texto",
+        "comentario-fixado",
+        "botao-principal",
+        "link-texto"
+      ],
+      "dm_comentario": "botao-principal no botão nativo, link-texto na reserva em texto"
+    },
+    "tiktok": {
+      "fora_do_config": "canal opcional: inclua só se o projeto usa (por exemplo, para links curtos por canal).",
+      "pares": [
+        {
+          "origem": "tiktok",
+          "midia": "social",
+          "canal_ga4": "Organic Social",
+          "padrao": true,
+          "uso": "perfil e vídeos orgânicos do TikTok: o formato vai em utm_content"
+        }
+      ],
+      "conteudos": [
+        "link-bio",
+        "descricao",
+        "comentario-fixado",
+        "link-texto"
+      ]
+    },
+    "threads": {
+      "fora_do_config": "canal opcional: inclua só se o projeto usa (por exemplo, para links curtos por canal).",
+      "pares": [
+        {
+          "origem": "threads",
+          "midia": "social",
+          "canal_ga4": "Organic Social",
+          "padrao": true,
+          "uso": "post orgânico do Threads (threads fica fora da lista de redes do GA4; só a mídia social garante Organic Social)"
+        }
+      ],
+      "conteudos": [
+        "post-texto",
+        "link-texto",
+        "link-bio",
+        "comentario-fixado"
+      ]
+    },
+    "google-perfil": {
+      "fora_do_config": "canal opcional: inclua só se o projeto usa (por exemplo, para links curtos por canal).",
+      "pares": [
+        {
+          "origem": "google",
+          "midia": "organic",
+          "canal_ga4": "Organic Search",
+          "padrao": true,
+          "uso": "Perfil da Empresa no Google (botão do site, posts e produtos): mantém o tráfego em Organic Search; utm_content separa a posição"
+        }
+      ],
+      "conteudos": [
+        "perfil",
+        "post-texto",
+        "botao-principal"
+      ]
+    },
+    "youtube": {
+      "pares": [
+        {
+          "origem": "youtube",
+          "midia": "video",
+          "canal_ga4": "Organic Video",
+          "padrao": true,
+          "uso": "vídeo longo e episódio de podcast em vídeo"
+        },
+        {
+          "origem": "youtube",
+          "midia": "shorts",
+          "canal_ga4": "Organic Video",
+          "uso": "shorts"
+        }
+      ],
+      "conteudos": [
+        "descricao",
+        "card",
+        "tela-final",
+        "comentario-fixado-video",
+        "show-notes"
+      ]
+    },
+    "comunidade": {
+      "pares": [
+        {
+          "origem": "whatsapp",
+          "midia": "social",
+          "canal_ga4": "Organic Social",
+          "padrao": true,
+          "uso": "grupo ou canal de app de mensagem (exemplo: WhatsApp): mídias group, channel e broadcast caem em Unassigned no GA4; use social"
+        },
+        {
+          "origem": "telegram",
+          "midia": "social",
+          "canal_ga4": "Organic Social",
+          "uso": "grupo ou canal de Telegram"
+        }
+      ],
+      "conteudos": [
+        "post-texto",
+        "link-texto",
+        "comentario-fixado"
+      ]
+    },
+    "midia-paga": {
+      "pares": [
+        {
+          "origem": "google",
+          "midia": "cpc",
+          "canal_ga4": "Paid Search",
+          "padrao": true,
+          "uso": "busca paga fora do autotagging (o gclid do Google Ads ignora a UTM manual)"
+        },
+        {
+          "origem": "google",
+          "midia": "display",
+          "canal_ga4": "Display"
+        },
+        {
+          "origem": "facebook",
+          "midia": "paid-social",
+          "canal_ga4": "Paid Social",
+          "uso": "anúncio Meta no Facebook; valor fixo da importação de custo meta_ads_custo_campanhas do GA4"
+        },
+        {
+          "origem": "instagram",
+          "midia": "paid-social",
+          "canal_ga4": "Paid Social",
+          "uso": "anúncio Meta no Instagram; valor fixo da importação de custo meta_ads_custo_campanhas do GA4"
+        },
+        {
+          "origem": "tiktok",
+          "midia": "paid-social",
+          "canal_ga4": "Paid Social",
+          "uso": "anúncio TikTok; valor fixo da importação de custo tiktok_ads_custo_campanhas do GA4 (desligar a UTM automática do TikTok, que grava TikTok + Paid)"
+        },
+        {
+          "origem": "linkedin",
+          "midia": "paid-social",
+          "canal_ga4": "Paid Social"
+        },
+        {
+          "origem": "youtube",
+          "midia": "paid-video",
+          "canal_ga4": "Paid Video"
+        }
+      ],
+      "conteudos": [
+        "anuncio-a",
+        "anuncio-b",
+        "video-15s",
+        "video-30s",
+        "imagem-estatica",
+        "carrossel-pago"
+      ]
+    },
+    "parcerias": {
+      "fora_do_config": "canal opcional: link publicado em site de terceiro (artigo convidado, parceiro)",
+      "pares": [
+        {
+          "origem": "partners",
+          "midia": "referral",
+          "canal_ga4": "Referral",
+          "padrao": true,
+          "uso": "co-marketing cai em Unassigned no GA4: use referral"
+        }
+      ],
+      "conteudos": [
+        "artigo-convidado",
+        "banner-parceiro",
+        "botao-parceiro",
+        "link-rodape-parceiro"
+      ]
+    },
+    "blog": {
+      "sem_utm": "página do próprio site: link interno não leva UTM (abre sessão nova no GA4). Clique interno se mede por evento."
+    },
+    "seo": {
+      "sem_utm": "página do próprio site: busca orgânica é classificada pelo próprio GA4, sem UTM."
+    },
+    "landing-page": {
+      "sem_utm": "destino, não origem: a LP recebe UTM de quem aponta para ela; os links dela para o próprio site não levam UTM."
+    },
+    "ferramentas-web": {
+      "sem_utm": "CTA de uma página do site para outra do próprio site é link interno: mede por evento, nunca por UTM."
+    }
+  },
+  "_dominios_proprios_leia": "Substitua pelos domínios do projeto (campo `marca.site`) ou defina UTM_DOMINIOS_PROPRIOS (lista separada por vírgula). Link para esses domínios, vindo de página do próprio site, não leva UTM."
+}

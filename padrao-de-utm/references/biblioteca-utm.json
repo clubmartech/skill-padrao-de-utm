@@ -1,0 +1,2394 @@
+{
+  "_leia": "Biblioteca de origens, mídias e presets de conteúdo de UTM, com as listas do GA4 (fonte: planilha oficial de fontes e categorias do canal padrão do GA4, consultada na data de `ga4_regras`). Revise contra a documentação atual do GA4 de tempos em tempos: a lista de fontes muda. Acrescente origens e mídias do projeto aqui, nunca em outro lugar.",
+  "versao": "2026-10-04b",
+  "ga4_regras": {
+    "fonte": "https://support.google.com/analytics/answer/9756891",
+    "consultado_em": "2026-10-04",
+    "lista_de_fontes": "planilha oficial 'default channel group sources and categories' (818 linhas), consultada em 2026-10-04"
+  },
+  "regras_texto": {
+    "campos": "campanha (utm_campaign), conteúdo (utm_content) e termo (utm_term): texto livre, normalizado ao gerar o link, o histórico e o CSV",
+    "passos": [
+      "decompõe acentos (NFD) e remove os diacríticos",
+      "minúsculas",
+      "apara espaços das pontas",
+      "espaço e underscore viram hífen",
+      "remove tudo fora de a-z, 0-9 e hífen",
+      "junta hífens repetidos",
+      "tira hífen das pontas"
+    ],
+    "exemplos": {
+      "Lançamento Produto 2026": "lancamento-produto-2026",
+      "black_friday": "black-friday",
+      "  Banner  Topo ": "banner-topo"
+    },
+    "origem_e_midia": "vêm da biblioteca e só passam por minúsculas (o legado paid_social continua como está)"
+  },
+  "midias": {
+    "cpc": {
+      "rotulo": "Custo por clique",
+      "uso": "anúncio pago por clique (busca, social, vídeo)"
+    },
+    "ppc": {
+      "rotulo": "Pay-per-click",
+      "uso": "sinônimo de cpc"
+    },
+    "cpm": {
+      "rotulo": "Custo por mil",
+      "uso": "anúncio pago por impressão"
+    },
+    "cpv": {
+      "rotulo": "Custo por visualização",
+      "uso": "anúncio de vídeo pago por visualização"
+    },
+    "paid-search": {
+      "rotulo": "Busca paga",
+      "uso": "anúncio em buscador"
+    },
+    "paid-social": {
+      "rotulo": "Social pago",
+      "uso": "anúncio em rede social"
+    },
+    "paid-video": {
+      "rotulo": "Vídeo pago",
+      "uso": "anúncio em plataforma de vídeo"
+    },
+    "paid-inmail": {
+      "rotulo": "InMail patrocinado",
+      "uso": "mensagem patrocinada do LinkedIn"
+    },
+    "paid-native": {
+      "rotulo": "Nativo pago",
+      "uso": "anúncio nativo (Taboola, Outbrain)"
+    },
+    "paid-messaging": {
+      "rotulo": "Mensagem paga",
+      "uso": "mensagem patrocinada em app de conversa"
+    },
+    "retargeting": {
+      "rotulo": "Remarketing",
+      "uso": "anúncio para quem já visitou"
+    },
+    "display": {
+      "rotulo": "Display",
+      "uso": "banner em rede de display"
+    },
+    "banner": {
+      "rotulo": "Banner",
+      "uso": "banner pago em site de terceiro"
+    },
+    "native": {
+      "rotulo": "Nativo",
+      "uso": "conteúdo patrocinado sem pagamento por clique declarado"
+    },
+    "pmax": {
+      "rotulo": "Performance Max",
+      "uso": "campanha Performance Max (use também cross-network na campanha)"
+    },
+    "organic": {
+      "rotulo": "Orgânico (busca)",
+      "uso": "resultado orgânico de buscador, perfil da empresa"
+    },
+    "seo": {
+      "rotulo": "SEO",
+      "uso": "link orgânico marcado manualmente"
+    },
+    "social": {
+      "rotulo": "Social",
+      "uso": "post orgânico em rede social"
+    },
+    "story": {
+      "rotulo": "Story",
+      "uso": "story ou status"
+    },
+    "reels": {
+      "rotulo": "Reels",
+      "uso": "vídeo curto vertical"
+    },
+    "feed": {
+      "rotulo": "Feed",
+      "uso": "post no feed"
+    },
+    "shorts": {
+      "rotulo": "Shorts",
+      "uso": "vídeo curto no YouTube"
+    },
+    "video": {
+      "rotulo": "Vídeo",
+      "uso": "vídeo orgânico"
+    },
+    "post": {
+      "rotulo": "Post",
+      "uso": "publicação orgânica"
+    },
+    "link-in-bio": {
+      "rotulo": "Link na bio",
+      "uso": "link do perfil"
+    },
+    "influencer": {
+      "rotulo": "Influenciador",
+      "uso": "publicação de criador parceiro"
+    },
+    "social-media": {
+      "rotulo": "Social media",
+      "uso": "sinônimo de social reconhecido pelo GA4"
+    },
+    "audio": {
+      "rotulo": "Áudio",
+      "uso": "podcast ou anúncio em áudio"
+    },
+    "referral": {
+      "rotulo": "Referência",
+      "uso": "link em outro site ou app"
+    },
+    "link": {
+      "rotulo": "Link",
+      "uso": "link em outro site (sinônimo de referral)"
+    },
+    "app": {
+      "rotulo": "App",
+      "uso": "link dentro de um aplicativo"
+    },
+    "affiliate": {
+      "rotulo": "Afiliado",
+      "uso": "link de afiliado com comissão"
+    },
+    "co-marketing": {
+      "rotulo": "Co-marketing",
+      "uso": "ação conjunta com parceiro"
+    },
+    "ai-assistant": {
+      "rotulo": "Assistente de IA",
+      "uso": "link colocado em GPT, app ou resposta de assistente"
+    },
+    "email": {
+      "rotulo": "E-mail",
+      "uso": "qualquer e-mail (é o valor que o GA4 reconhece)"
+    },
+    "newsletter": {
+      "rotulo": "Newsletter",
+      "uso": "edição de newsletter (com origem email) ou newsletter do LinkedIn (com origem linkedin)"
+    },
+    "automacao": {
+      "rotulo": "Automação",
+      "uso": "e-mail de fluxo automático (com origem email)"
+    },
+    "transacional": {
+      "rotulo": "Transacional",
+      "uso": "e-mail de pedido, cobrança, acesso (com origem email)"
+    },
+    "promotion-email": {
+      "rotulo": "E-mail promocional",
+      "uso": "legado: prefira origem email + mídia newsletter"
+    },
+    "sms": {
+      "rotulo": "SMS",
+      "uso": "mensagem de texto"
+    },
+    "rcs": {
+      "rotulo": "RCS",
+      "uso": "mensagem RCS"
+    },
+    "push": {
+      "rotulo": "Push",
+      "uso": "notificação push de app"
+    },
+    "web-push": {
+      "rotulo": "Web push",
+      "uso": "notificação push do navegador"
+    },
+    "message": {
+      "rotulo": "Mensagem",
+      "uso": "mensagem direta 1 a 1"
+    },
+    "broadcast": {
+      "rotulo": "Lista de transmissão",
+      "uso": "envio em massa em app de conversa"
+    },
+    "group": {
+      "rotulo": "Grupo",
+      "uso": "mensagem em grupo"
+    },
+    "channel": {
+      "rotulo": "Canal",
+      "uso": "canal de transmissão (Telegram, WhatsApp)"
+    },
+    "status": {
+      "rotulo": "Status",
+      "uso": "status do WhatsApp"
+    },
+    "chatbot": {
+      "rotulo": "Chatbot",
+      "uso": "fluxo de bot"
+    },
+    "flow": {
+      "rotulo": "Fluxo",
+      "uso": "fluxo de conversa"
+    },
+    "flows": {
+      "rotulo": "Fluxos",
+      "uso": "legado: prefira flow"
+    },
+    "chat": {
+      "rotulo": "Chat",
+      "uso": "chat de atendimento"
+    },
+    "bot": {
+      "rotulo": "Bot",
+      "uso": "bot"
+    },
+    "in-app-message": {
+      "rotulo": "Mensagem no app",
+      "uso": "mensagem dentro do produto"
+    },
+    "help-center": {
+      "rotulo": "Central de ajuda",
+      "uso": "artigo de ajuda"
+    },
+    "omnichannel": {
+      "rotulo": "Omnichannel",
+      "uso": "plataforma omnicanal"
+    },
+    "voice": {
+      "rotulo": "Voz",
+      "uso": "ligação"
+    },
+    "whatsapp": {
+      "rotulo": "WhatsApp",
+      "uso": "envio pelo WhatsApp via plataforma"
+    },
+    "server": {
+      "rotulo": "Servidor",
+      "uso": "servidor de comunidade (Discord)"
+    },
+    "workspace": {
+      "rotulo": "Workspace",
+      "uso": "workspace (Slack)"
+    },
+    "meeting": {
+      "rotulo": "Reunião",
+      "uso": "link compartilhado em reunião"
+    },
+    "webinar": {
+      "rotulo": "Webinar",
+      "uso": "link apresentado em webinar"
+    },
+    "forum": {
+      "rotulo": "Fórum",
+      "uso": "post em fórum"
+    },
+    "reddit": {
+      "rotulo": "Reddit",
+      "uso": "legado: prefira origem reddit"
+    },
+    "circle": {
+      "rotulo": "Circle",
+      "uso": "comunidade no Circle"
+    },
+    "github": {
+      "rotulo": "GitHub",
+      "uso": "repositório ou README"
+    },
+    "article": {
+      "rotulo": "Artigo",
+      "uso": "link dentro de artigo"
+    },
+    "cta": {
+      "rotulo": "CTA",
+      "uso": "botão de chamada"
+    },
+    "popup": {
+      "rotulo": "Pop-up",
+      "uso": "pop-up"
+    },
+    "sticky-bar": {
+      "rotulo": "Barra fixa",
+      "uso": "barra fixa no topo ou rodapé"
+    },
+    "integration": {
+      "rotulo": "Integração",
+      "uso": "link vindo de integração"
+    },
+    "qr-code": {
+      "rotulo": "QR code",
+      "uso": "QR code impresso ou em tela"
+    },
+    "event": {
+      "rotulo": "Evento",
+      "uso": "material de evento presencial"
+    },
+    "presentation": {
+      "rotulo": "Apresentação",
+      "uso": "slide de palestra"
+    },
+    "totem": {
+      "rotulo": "Totem",
+      "uso": "totem físico"
+    },
+    "outdoor": {
+      "rotulo": "Outdoor",
+      "uso": "mídia exterior"
+    },
+    "ooh": {
+      "rotulo": "OOH",
+      "uso": "out-of-home"
+    },
+    "print": {
+      "rotulo": "Impresso",
+      "uso": "material impresso"
+    },
+    "product": {
+      "rotulo": "Produto",
+      "uso": "link dentro do produto"
+    },
+    "search": {
+      "rotulo": "Search",
+      "uso": "legado: prefira cpc ou paid-search"
+    },
+    "paid_social": {
+      "rotulo": "Paid social (legado)",
+      "uso": "legado com underscore: prefira paid-social"
+    },
+    "paid_search": {
+      "rotulo": "Paid search (legado)",
+      "uso": "legado com underscore: prefira paid-search"
+    },
+    "inmail": {
+      "rotulo": "InMail (legado)",
+      "uso": "legado: prefira paid-inmail se for patrocinado"
+    },
+    "gemini": {
+      "rotulo": "Gemini (legado)",
+      "uso": "legado: para assistente de IA use origem gemini + mídia ai-assistant"
+    },
+    "copilot": {
+      "rotulo": "Copilot (legado)",
+      "uso": "legado: para assistente de IA use origem copilot + mídia ai-assistant"
+    },
+    "promocional": {
+      "rotulo": "E-mail promocional",
+      "uso": "e-mail de campanha pontual: oferta, lançamento, evento (com origem email)"
+    },
+    "assinatura": {
+      "rotulo": "Assinatura de e-mail",
+      "uso": "link na assinatura de e-mail (com origem email)"
+    }
+  },
+  "origens": [
+    {
+      "origem": "google",
+      "label": "Google",
+      "group": "Busca",
+      "icon": "fa-brands fa-google",
+      "medias": [
+        "cpc",
+        "paid-search",
+        "organic",
+        "display",
+        "cpm",
+        "retargeting",
+        "pmax",
+        "seo",
+        "gemini"
+      ],
+      "nota": "Google Ads com autoatribuição (gclid) ignora a UTM manual; a UTM vale para link fora do Ads, como o perfil da empresa (organic)."
+    },
+    {
+      "origem": "bing",
+      "label": "Bing / Microsoft Ads",
+      "group": "Busca",
+      "icon": "fa-solid fa-magnifying-glass",
+      "medias": [
+        "cpc",
+        "paid-search",
+        "organic",
+        "seo",
+        "copilot"
+      ]
+    },
+    {
+      "origem": "yahoo",
+      "label": "Yahoo",
+      "group": "Busca",
+      "icon": "fa-brands fa-yahoo",
+      "medias": [
+        "cpc",
+        "organic"
+      ]
+    },
+    {
+      "origem": "duckduckgo",
+      "label": "DuckDuckGo",
+      "group": "Busca",
+      "icon": "fa-solid fa-magnifying-glass",
+      "medias": [
+        "organic"
+      ]
+    },
+    {
+      "origem": "baidu",
+      "label": "Baidu",
+      "group": "Busca",
+      "icon": "fa-solid fa-magnifying-glass",
+      "medias": [
+        "cpc",
+        "organic"
+      ]
+    },
+    {
+      "origem": "yandex",
+      "label": "Yandex",
+      "group": "Busca",
+      "icon": "fa-solid fa-magnifying-glass",
+      "medias": [
+        "cpc",
+        "organic"
+      ]
+    },
+    {
+      "origem": "facebook",
+      "label": "Facebook",
+      "group": "Redes sociais",
+      "icon": "fa-brands fa-facebook-f",
+      "medias": [
+        "social",
+        "paid-social",
+        "cpc",
+        "cpm",
+        "retargeting",
+        "story",
+        "reels",
+        "feed",
+        "link-in-bio",
+        "influencer",
+        "referral"
+      ]
+    },
+    {
+      "origem": "instagram",
+      "label": "Instagram",
+      "group": "Redes sociais",
+      "icon": "fa-brands fa-instagram",
+      "medias": [
+        "social",
+        "paid-social",
+        "cpc",
+        "cpm",
+        "retargeting",
+        "story",
+        "reels",
+        "feed",
+        "link-in-bio",
+        "influencer",
+        "referral",
+        "channel"
+      ]
+    },
+    {
+      "origem": "linkedin",
+      "label": "LinkedIn",
+      "group": "Redes sociais",
+      "icon": "fa-brands fa-linkedin-in",
+      "medias": [
+        "social",
+        "paid-social",
+        "cpc",
+        "cpm",
+        "paid-inmail",
+        "feed",
+        "influencer",
+        "referral",
+        "story",
+        "inmail",
+        "newsletter"
+      ],
+      "nota": "Mídia newsletter é a newsletter do LinkedIn: o GA4 classifica como Organic Social porque linkedin está na lista de redes sociais."
+    },
+    {
+      "origem": "tiktok",
+      "label": "TikTok",
+      "group": "Redes sociais",
+      "icon": "fa-brands fa-tiktok",
+      "medias": [
+        "social",
+        "paid-social",
+        "cpc",
+        "cpm",
+        "influencer",
+        "link-in-bio",
+        "referral"
+      ]
+    },
+    {
+      "origem": "pinterest",
+      "label": "Pinterest",
+      "group": "Redes sociais",
+      "icon": "fa-brands fa-pinterest",
+      "medias": [
+        "social",
+        "paid-social",
+        "cpc",
+        "referral"
+      ]
+    },
+    {
+      "origem": "reddit",
+      "label": "Reddit",
+      "group": "Redes sociais",
+      "icon": "fa-brands fa-reddit-alien",
+      "medias": [
+        "social",
+        "paid-social",
+        "cpc"
+      ]
+    },
+    {
+      "origem": "twitter",
+      "label": "X (Twitter)",
+      "group": "Redes sociais",
+      "icon": "fa-brands fa-x-twitter",
+      "medias": [
+        "social",
+        "paid-social",
+        "cpc"
+      ],
+      "nota": "O GA4 reconhece twitter e t.co, não x: use twitter para o canal Paid Social funcionar."
+    },
+    {
+      "origem": "quora",
+      "label": "Quora",
+      "group": "Redes sociais",
+      "icon": "fa-brands fa-quora",
+      "medias": [
+        "social",
+        "paid-social"
+      ]
+    },
+    {
+      "origem": "threads",
+      "label": "Threads",
+      "group": "Redes sociais",
+      "icon": "fa-brands fa-threads",
+      "medias": [
+        "social"
+      ],
+      "nota": "Fora da lista do GA4: só a mídia social garante Organic Social."
+    },
+    {
+      "origem": "kwai",
+      "label": "Kwai",
+      "group": "Redes sociais",
+      "icon": "fa-solid fa-video",
+      "medias": [
+        "social",
+        "paid-social"
+      ],
+      "nota": "Fora da lista do GA4: anúncio cai em Paid Other."
+    },
+    {
+      "origem": "messenger",
+      "label": "Facebook Messenger",
+      "group": "Redes sociais",
+      "icon": "fa-brands fa-facebook-messenger",
+      "medias": [
+        "social",
+        "message",
+        "paid-messaging"
+      ]
+    },
+    {
+      "origem": "youtube",
+      "label": "YouTube",
+      "group": "Vídeo e áudio",
+      "icon": "fa-brands fa-youtube",
+      "medias": [
+        "video",
+        "shorts",
+        "paid-video",
+        "cpv",
+        "cpc",
+        "social",
+        "referral"
+      ],
+      "nota": "youtube + social cai em Organic Social; use video para Organic Video."
+    },
+    {
+      "origem": "vimeo",
+      "label": "Vimeo",
+      "group": "Vídeo e áudio",
+      "icon": "fa-brands fa-vimeo-v",
+      "medias": [
+        "video",
+        "paid-video"
+      ]
+    },
+    {
+      "origem": "twitch",
+      "label": "Twitch",
+      "group": "Vídeo e áudio",
+      "icon": "fa-brands fa-twitch",
+      "medias": [
+        "video",
+        "paid-video"
+      ]
+    },
+    {
+      "origem": "spotify",
+      "label": "Spotify",
+      "group": "Vídeo e áudio",
+      "icon": "fa-brands fa-spotify",
+      "medias": [
+        "audio"
+      ],
+      "nota": "Áudio só é reconhecido pela mídia audio."
+    },
+    {
+      "origem": "apple-podcasts",
+      "label": "Apple Podcasts",
+      "group": "Vídeo e áudio",
+      "icon": "fa-solid fa-podcast",
+      "medias": [
+        "audio"
+      ]
+    },
+    {
+      "origem": "deezer",
+      "label": "Deezer",
+      "group": "Vídeo e áudio",
+      "icon": "fa-solid fa-music",
+      "medias": [
+        "audio"
+      ]
+    },
+    {
+      "origem": "email",
+      "label": "E-mail (genérico)",
+      "group": "E-mail",
+      "icon": "fa-solid fa-envelope",
+      "medias": [
+        "newsletter",
+        "automacao",
+        "transacional",
+        "promocional",
+        "assinatura"
+      ],
+      "nota": "Com origem email, qualquer mídia vira o canal Email."
+    },
+    {
+      "origem": "rd-station",
+      "label": "RD Station",
+      "group": "E-mail",
+      "icon": "fa-solid fa-paper-plane",
+      "medias": [
+        "email"
+      ],
+      "nota": "Com a origem sendo a ferramenta, a mídia precisa ser exatamente email."
+    },
+    {
+      "origem": "mailchimp",
+      "label": "Mailchimp",
+      "group": "E-mail",
+      "icon": "fa-solid fa-paper-plane",
+      "medias": [
+        "email"
+      ],
+      "nota": "Com a origem sendo a ferramenta, a mídia precisa ser exatamente email."
+    },
+    {
+      "origem": "hubspot",
+      "label": "HubSpot",
+      "group": "E-mail",
+      "icon": "fa-solid fa-paper-plane",
+      "medias": [
+        "email"
+      ],
+      "nota": "Com a origem sendo a ferramenta, a mídia precisa ser exatamente email."
+    },
+    {
+      "origem": "activecampaign",
+      "label": "ActiveCampaign",
+      "group": "E-mail",
+      "icon": "fa-solid fa-paper-plane",
+      "medias": [
+        "email"
+      ],
+      "nota": "Com a origem sendo a ferramenta, a mídia precisa ser exatamente email."
+    },
+    {
+      "origem": "brevo",
+      "label": "Brevo",
+      "group": "E-mail",
+      "icon": "fa-solid fa-paper-plane",
+      "medias": [
+        "email"
+      ],
+      "nota": "Com a origem sendo a ferramenta, a mídia precisa ser exatamente email."
+    },
+    {
+      "origem": "klaviyo",
+      "label": "Klaviyo",
+      "group": "E-mail",
+      "icon": "fa-solid fa-paper-plane",
+      "medias": [
+        "email"
+      ],
+      "nota": "Com a origem sendo a ferramenta, a mídia precisa ser exatamente email."
+    },
+    {
+      "origem": "beehiiv",
+      "label": "beehiiv",
+      "group": "E-mail",
+      "icon": "fa-solid fa-paper-plane",
+      "medias": [
+        "email"
+      ],
+      "nota": "Com a origem sendo a ferramenta, a mídia precisa ser exatamente email."
+    },
+    {
+      "origem": "sendgrid",
+      "label": "SendGrid",
+      "group": "E-mail",
+      "icon": "fa-solid fa-paper-plane",
+      "medias": [
+        "email"
+      ],
+      "nota": "Com a origem sendo a ferramenta, a mídia precisa ser exatamente email."
+    },
+    {
+      "origem": "whatsapp",
+      "label": "WhatsApp",
+      "group": "Mensagens e chat",
+      "icon": "fa-brands fa-whatsapp",
+      "medias": [
+        "social",
+        "referral",
+        "message",
+        "broadcast",
+        "group",
+        "channel",
+        "status",
+        "paid-messaging",
+        "story",
+        "flows",
+        "link-in-bio"
+      ],
+      "nota": "Fora da lista do GA4: social vira Organic Social; message, broadcast e status caem em Unassigned."
+    },
+    {
+      "origem": "telegram",
+      "label": "Telegram",
+      "group": "Mensagens e chat",
+      "icon": "fa-brands fa-telegram",
+      "medias": [
+        "social",
+        "message",
+        "channel",
+        "group",
+        "bot"
+      ]
+    },
+    {
+      "origem": "instagram-direct",
+      "label": "Instagram Direct",
+      "group": "Mensagens e chat",
+      "icon": "fa-brands fa-instagram",
+      "medias": [
+        "social",
+        "message",
+        "story"
+      ]
+    },
+    {
+      "origem": "sms",
+      "label": "SMS",
+      "group": "Mensagens e chat",
+      "icon": "fa-solid fa-mobile-screen-button",
+      "medias": [
+        "message",
+        "broadcast",
+        "rcs"
+      ],
+      "nota": "Com origem sms, qualquer mídia vira o canal SMS."
+    },
+    {
+      "origem": "onesignal",
+      "label": "OneSignal",
+      "group": "Mensagens e chat",
+      "icon": "fa-solid fa-bell",
+      "medias": [
+        "push",
+        "web-push"
+      ]
+    },
+    {
+      "origem": "firebase",
+      "label": "Firebase",
+      "group": "Mensagens e chat",
+      "icon": "fa-solid fa-bell",
+      "medias": [
+        "push"
+      ]
+    },
+    {
+      "origem": "manychat",
+      "label": "ManyChat",
+      "group": "Mensagens e chat",
+      "icon": "fa-solid fa-comment",
+      "medias": [
+        "chatbot",
+        "flow",
+        "broadcast",
+        "message",
+        "story"
+      ]
+    },
+    {
+      "origem": "blip",
+      "label": "Blip",
+      "group": "Mensagens e chat",
+      "icon": "fa-solid fa-comment-dots",
+      "medias": [
+        "chatbot",
+        "flow",
+        "broadcast",
+        "message",
+        "omnichannel",
+        "sms",
+        "whatsapp",
+        "rcs"
+      ]
+    },
+    {
+      "origem": "twilio",
+      "label": "Twilio",
+      "group": "Mensagens e chat",
+      "icon": "fa-solid fa-phone-volume",
+      "medias": [
+        "sms",
+        "whatsapp",
+        "voice"
+      ]
+    },
+    {
+      "origem": "livechat",
+      "label": "LiveChat",
+      "group": "Mensagens e chat",
+      "icon": "fa-solid fa-comments",
+      "medias": [
+        "chat",
+        "message"
+      ]
+    },
+    {
+      "origem": "zendesk-chat",
+      "label": "Zendesk Chat",
+      "group": "Mensagens e chat",
+      "icon": "fa-solid fa-headset",
+      "medias": [
+        "chat",
+        "message"
+      ]
+    },
+    {
+      "origem": "intercom",
+      "label": "Intercom",
+      "group": "Mensagens e chat",
+      "icon": "fa-solid fa-headset",
+      "medias": [
+        "chat",
+        "message",
+        "in-app-message",
+        "help-center"
+      ]
+    },
+    {
+      "origem": "drift",
+      "label": "Drift",
+      "group": "Mensagens e chat",
+      "icon": "fa-solid fa-comments",
+      "medias": [
+        "chat",
+        "bot",
+        "email"
+      ]
+    },
+    {
+      "origem": "tidio",
+      "label": "Tidio",
+      "group": "Mensagens e chat",
+      "icon": "fa-solid fa-comments",
+      "medias": [
+        "chat",
+        "bot",
+        "email"
+      ]
+    },
+    {
+      "origem": "apple-business-chat",
+      "label": "Apple Business Chat",
+      "group": "Mensagens e chat",
+      "icon": "fa-brands fa-apple",
+      "medias": [
+        "message",
+        "in-app-message"
+      ]
+    },
+    {
+      "origem": "discord",
+      "label": "Discord",
+      "group": "Mensagens e chat",
+      "icon": "fa-brands fa-discord",
+      "medias": [
+        "message",
+        "server",
+        "channel",
+        "social"
+      ]
+    },
+    {
+      "origem": "slack",
+      "label": "Slack",
+      "group": "Mensagens e chat",
+      "icon": "fa-brands fa-slack",
+      "medias": [
+        "message",
+        "channel",
+        "workspace"
+      ]
+    },
+    {
+      "origem": "zoom",
+      "label": "Zoom",
+      "group": "Mensagens e chat",
+      "icon": "fa-solid fa-video",
+      "medias": [
+        "meeting",
+        "webinar"
+      ]
+    },
+    {
+      "origem": "chatgpt",
+      "label": "ChatGPT",
+      "group": "Assistentes de IA",
+      "icon": "fa-solid fa-robot",
+      "medias": [
+        "ai-assistant",
+        "referral"
+      ],
+      "nota": "O GA4 já classifica sozinho quem chega desses assistentes; use a UTM só em link que você publica neles (GPT, app, perfil)."
+    },
+    {
+      "origem": "gemini",
+      "label": "Gemini",
+      "group": "Assistentes de IA",
+      "icon": "fa-solid fa-robot",
+      "medias": [
+        "ai-assistant",
+        "referral"
+      ],
+      "nota": "O GA4 já classifica sozinho quem chega desses assistentes; use a UTM só em link que você publica neles (GPT, app, perfil)."
+    },
+    {
+      "origem": "perplexity",
+      "label": "Perplexity",
+      "group": "Assistentes de IA",
+      "icon": "fa-solid fa-robot",
+      "medias": [
+        "ai-assistant",
+        "referral"
+      ],
+      "nota": "O GA4 já classifica sozinho quem chega desses assistentes; use a UTM só em link que você publica neles (GPT, app, perfil)."
+    },
+    {
+      "origem": "claude",
+      "label": "Claude",
+      "group": "Assistentes de IA",
+      "icon": "fa-solid fa-robot",
+      "medias": [
+        "ai-assistant",
+        "referral"
+      ],
+      "nota": "O GA4 já classifica sozinho quem chega desses assistentes; use a UTM só em link que você publica neles (GPT, app, perfil)."
+    },
+    {
+      "origem": "copilot",
+      "label": "Microsoft Copilot",
+      "group": "Assistentes de IA",
+      "icon": "fa-solid fa-robot",
+      "medias": [
+        "ai-assistant",
+        "referral"
+      ],
+      "nota": "O GA4 já classifica sozinho quem chega desses assistentes; use a UTM só em link que você publica neles (GPT, app, perfil)."
+    },
+    {
+      "origem": "deepseek",
+      "label": "DeepSeek",
+      "group": "Assistentes de IA",
+      "icon": "fa-solid fa-robot",
+      "medias": [
+        "ai-assistant",
+        "referral"
+      ],
+      "nota": "O GA4 já classifica sozinho quem chega desses assistentes; use a UTM só em link que você publica neles (GPT, app, perfil)."
+    },
+    {
+      "origem": "grok",
+      "label": "Grok",
+      "group": "Assistentes de IA",
+      "icon": "fa-solid fa-robot",
+      "medias": [
+        "ai-assistant",
+        "referral"
+      ],
+      "nota": "O GA4 já classifica sozinho quem chega desses assistentes; use a UTM só em link que você publica neles (GPT, app, perfil)."
+    },
+    {
+      "origem": "taboola",
+      "label": "Taboola",
+      "group": "Display e nativa",
+      "icon": "fa-solid fa-newspaper",
+      "medias": [
+        "display",
+        "cpc",
+        "paid-native",
+        "native",
+        "banner"
+      ],
+      "nota": "native cai em Unassigned; display vira Display e cpc vira Paid Other."
+    },
+    {
+      "origem": "outbrain",
+      "label": "Outbrain",
+      "group": "Display e nativa",
+      "icon": "fa-solid fa-newspaper",
+      "medias": [
+        "display",
+        "cpc",
+        "paid-native",
+        "native",
+        "banner"
+      ]
+    },
+    {
+      "origem": "criteo",
+      "label": "Criteo",
+      "group": "Display e nativa",
+      "icon": "fa-solid fa-bullseye",
+      "medias": [
+        "display",
+        "retargeting",
+        "cpm"
+      ]
+    },
+    {
+      "origem": "rtb-house",
+      "label": "RTB House",
+      "group": "Display e nativa",
+      "icon": "fa-solid fa-bullseye",
+      "medias": [
+        "display",
+        "retargeting"
+      ]
+    },
+    {
+      "origem": "hotmart",
+      "label": "Hotmart",
+      "group": "Afiliados e parceiros",
+      "icon": "fa-solid fa-handshake",
+      "medias": [
+        "affiliate",
+        "referral"
+      ]
+    },
+    {
+      "origem": "eduzz",
+      "label": "Eduzz",
+      "group": "Afiliados e parceiros",
+      "icon": "fa-solid fa-handshake",
+      "medias": [
+        "affiliate",
+        "referral"
+      ]
+    },
+    {
+      "origem": "kiwify",
+      "label": "Kiwify",
+      "group": "Afiliados e parceiros",
+      "icon": "fa-solid fa-handshake",
+      "medias": [
+        "affiliate",
+        "referral"
+      ]
+    },
+    {
+      "origem": "monetizze",
+      "label": "Monetizze",
+      "group": "Afiliados e parceiros",
+      "icon": "fa-solid fa-handshake",
+      "medias": [
+        "affiliate",
+        "referral"
+      ]
+    },
+    {
+      "origem": "awin",
+      "label": "Awin",
+      "group": "Afiliados e parceiros",
+      "icon": "fa-solid fa-handshake",
+      "medias": [
+        "affiliate",
+        "referral"
+      ]
+    },
+    {
+      "origem": "afilio",
+      "label": "Afilio",
+      "group": "Afiliados e parceiros",
+      "icon": "fa-solid fa-handshake",
+      "medias": [
+        "affiliate",
+        "referral"
+      ]
+    },
+    {
+      "origem": "lomadee",
+      "label": "Lomadee",
+      "group": "Afiliados e parceiros",
+      "icon": "fa-solid fa-handshake",
+      "medias": [
+        "affiliate",
+        "referral"
+      ]
+    },
+    {
+      "origem": "partners",
+      "label": "Parcerias",
+      "group": "Afiliados e parceiros",
+      "icon": "fa-solid fa-handshake",
+      "medias": [
+        "referral",
+        "co-marketing",
+        "affiliate",
+        "popup",
+        "cta",
+        "email"
+      ]
+    },
+    {
+      "origem": "influencer",
+      "label": "Influenciador (genérico)",
+      "group": "Afiliados e parceiros",
+      "icon": "fa-solid fa-star",
+      "medias": [
+        "referral",
+        "affiliate",
+        "social"
+      ],
+      "nota": "Prefira a rede como origem (instagram + influencer) e o nome do criador em utm_content."
+    },
+    {
+      "origem": "blog",
+      "label": "Blog",
+      "group": "Site, comunidade e offline",
+      "icon": "fa-solid fa-blog",
+      "medias": [
+        "banner",
+        "popup",
+        "article",
+        "sticky-bar",
+        "cta",
+        "link",
+        "referral"
+      ],
+      "nota": "Use só em links para OUTRO domínio: UTM em link interno troca a origem real da visita."
+    },
+    {
+      "origem": "website",
+      "label": "Website",
+      "group": "Site, comunidade e offline",
+      "icon": "fa-solid fa-globe",
+      "medias": [
+        "qr-code",
+        "integration",
+        "popup",
+        "referral",
+        "link"
+      ],
+      "nota": "Use só em links para OUTRO domínio."
+    },
+    {
+      "origem": "community",
+      "label": "Comunidade",
+      "group": "Site, comunidade e offline",
+      "icon": "fa-solid fa-users",
+      "medias": [
+        "forum",
+        "group",
+        "whatsapp",
+        "reddit",
+        "circle",
+        "github",
+        "referral"
+      ]
+    },
+    {
+      "origem": "github",
+      "label": "GitHub",
+      "group": "Site, comunidade e offline",
+      "icon": "fa-brands fa-github",
+      "medias": [
+        "referral",
+        "link"
+      ]
+    },
+    {
+      "origem": "medium",
+      "label": "Medium",
+      "group": "Site, comunidade e offline",
+      "icon": "fa-brands fa-medium",
+      "medias": [
+        "referral",
+        "article"
+      ]
+    },
+    {
+      "origem": "substack",
+      "label": "Substack",
+      "group": "Site, comunidade e offline",
+      "icon": "fa-solid fa-bookmark",
+      "medias": [
+        "referral",
+        "email"
+      ]
+    },
+    {
+      "origem": "offline",
+      "label": "Offline",
+      "group": "Site, comunidade e offline",
+      "icon": "fa-solid fa-store",
+      "medias": [
+        "event",
+        "qr-code",
+        "presentation",
+        "totem",
+        "outdoor",
+        "ooh",
+        "print"
+      ],
+      "nota": "Nenhuma mídia offline existe no GA4: crie um grupo de canais personalizado ou o tráfego cai em Unassigned."
+    },
+    {
+      "origem": "partner-event",
+      "label": "Evento de parceiro",
+      "group": "Site, comunidade e offline",
+      "icon": "fa-solid fa-microphone",
+      "medias": [
+        "event",
+        "qr-code",
+        "presentation",
+        "referral"
+      ]
+    },
+    {
+      "origem": "google-ads",
+      "label": "Google Ads (legado)",
+      "group": "Legado (rótulos antigos)",
+      "icon": "fa-brands fa-google",
+      "medias": [
+        "cpc",
+        "display",
+        "search",
+        "video",
+        "pmax",
+        "inmail"
+      ],
+      "nota": "Fora da lista do GA4: anúncio cai em Paid Other. Prefira origem google."
+    },
+    {
+      "origem": "meta-ads",
+      "label": "Meta Ads (legado)",
+      "group": "Legado (rótulos antigos)",
+      "icon": "fa-brands fa-facebook-f",
+      "medias": [
+        "social",
+        "paid_social",
+        "story",
+        "feed",
+        "reels",
+        "whatsapp",
+        "flows"
+      ],
+      "nota": "Fora da lista do GA4: anúncio cai em Paid Other. Prefira origem facebook ou instagram com paid-social."
+    },
+    {
+      "origem": "youtube-ads",
+      "label": "YouTube Ads (legado)",
+      "group": "Legado (rótulos antigos)",
+      "icon": "fa-brands fa-youtube",
+      "medias": [
+        "story",
+        "video",
+        "post",
+        "feed",
+        "shorts"
+      ],
+      "nota": "Prefira origem youtube com paid-video."
+    },
+    {
+      "origem": "bing-ads",
+      "label": "Bing Ads (legado)",
+      "group": "Legado (rótulos antigos)",
+      "icon": "fa-solid fa-globe",
+      "medias": [
+        "cpc",
+        "paid_search"
+      ],
+      "nota": "Fora da lista do GA4: prefira origem bing."
+    },
+    {
+      "origem": "email-marketing",
+      "label": "E-mail Marketing (legado)",
+      "group": "Legado (rótulos antigos)",
+      "icon": "fa-solid fa-envelope",
+      "medias": [
+        "email",
+        "newsletter",
+        "promotion-email",
+        "cta",
+        "banner",
+        "product"
+      ],
+      "nota": "Só a mídia email vira o canal Email; newsletter e as demais caem em Unassigned. Prefira origem email."
+    },
+    {
+      "origem": "x",
+      "label": "X (legado)",
+      "group": "Legado (rótulos antigos)",
+      "icon": "fa-brands fa-x-twitter",
+      "medias": [
+        "social",
+        "referral"
+      ],
+      "nota": "O GA4 não reconhece x como rede social; prefira twitter."
+    },
+    {
+      "origem": "facebook-messenger",
+      "label": "Facebook Messenger (legado)",
+      "group": "Legado (rótulos antigos)",
+      "icon": "fa-brands fa-facebook-messenger",
+      "medias": [
+        "message",
+        "group",
+        "story"
+      ],
+      "nota": "Prefira origem messenger, que o GA4 reconhece."
+    }
+  ],
+  "ga4_fontes": {
+    "search": [
+      "\fco.search.yahoo.com",
+      "\fmx.search.yahoo.com",
+      "\fsg.search.yahoo.com",
+      "360.cn",
+      "alice",
+      "aol",
+      "ar.search.yahoo.com",
+      "ask",
+      "at.search.yahoo.com",
+      "au.search.yahoo.com",
+      "auone",
+      "avg",
+      "babylon",
+      "baidu",
+      "biglobe",
+      "biglobe.co.jp",
+      "biglobe.ne.jp",
+      "bing",
+      "br.search.yahoo.com",
+      "ca.search.yahoo.com",
+      "centrum.cz",
+      "ch.search.yahoo.com",
+      "cl.search.yahoo.com",
+      "cn.bing.com",
+      "cnn",
+      "comcast",
+      "conduit",
+      "daum",
+      "daum.net",
+      "de.search.yahoo.com",
+      "dk.search.yahoo.com",
+      "dogpile",
+      "dogpile.com",
+      "duckduckgo",
+      "ecosia.org",
+      "email.seznam.cz",
+      "eniro",
+      "es.search.yahoo.com",
+      "espanol.search.yahoo.com",
+      "exalead.com",
+      "excite.com",
+      "fi.search.yahoo.com",
+      "firmy.cz",
+      "fr.search.yahoo.com",
+      "globo",
+      "go.mail.ru",
+      "google",
+      "google-play",
+      "hk.search.yahoo.com",
+      "id.search.yahoo.com",
+      "in.search.yahoo.com",
+      "incredimail",
+      "it.search.yahoo.com",
+      "kvasir",
+      "lens.google.com",
+      "lite.qwant.com",
+      "lycos",
+      "m.baidu.com",
+      "m.naver.com",
+      "m.search.naver.com",
+      "m.sogou.com",
+      "mail.rambler.ru",
+      "mail.yandex.ru",
+      "malaysia.search.yahoo.com",
+      "msn",
+      "msn.com",
+      "najdi",
+      "naver",
+      "naver.com",
+      "news.google.com",
+      "nl.search.yahoo.com",
+      "no.search.yahoo.com",
+      "ntp.msn.com",
+      "nz.search.yahoo.com",
+      "onet",
+      "onet.pl",
+      "pe.search.yahoo.com",
+      "ph.search.yahoo.com",
+      "pl.search.yahoo.com",
+      "play.google.com",
+      "qwant",
+      "qwant.com",
+      "rakuten",
+      "rakuten.co.jp",
+      "rambler",
+      "rambler.ru",
+      "se.search.yahoo.com",
+      "search-results",
+      "search.aol.co.uk",
+      "search.aol.com",
+      "search.google.com",
+      "search.smt.docomo.ne.jp",
+      "search.ukr.net",
+      "secureurl.ukr.net",
+      "seznam",
+      "seznam.cz",
+      "so.com",
+      "sogou",
+      "sogou.com",
+      "sp-web.search.auone.jp",
+      "startsiden",
+      "startsiden.no",
+      "suche.aol.de",
+      "terra",
+      "th.search.yahoo.com",
+      "tr.search.yahoo.com",
+      "tut.by",
+      "tw.search.yahoo.com",
+      "uk.search.yahoo.com",
+      "ukr",
+      "us.search.yahoo.com",
+      "virgilio",
+      "vn.search.yahoo.com",
+      "wap.sogou.com",
+      "webmaster.yandex.ru",
+      "websearch.rakuten.co.jp",
+      "yahoo",
+      "yahoo.co.jp",
+      "yahoo.com",
+      "yandex",
+      "yandex.by",
+      "yandex.com",
+      "yandex.com.tr",
+      "yandex.fr",
+      "yandex.kz",
+      "yandex.ru",
+      "yandex.ua",
+      "yandex.uz",
+      "zen.yandex.ru"
+    ],
+    "social": [
+      "\famericantowns",
+      "\fbaby-gaga.com",
+      "\fblogger",
+      "\fcafemom.com",
+      "\fdeviantart",
+      "\fdzone",
+      "\ffark",
+      "\ffotolog.com",
+      "\fgoodreads.com",
+      "\fhubpages.com",
+      "\flinkedin.com",
+      "\fmedium.com",
+      "\fpinboard.in",
+      "\fplurk.com",
+      "\freunion.com",
+      "\fspaces.live.com",
+      "\ftaggedmail",
+      "\ftuenti",
+      "\fvg.no",
+      "\fwhatsapp",
+      "\fyelp.co.uk",
+      "43things",
+      "43things.com",
+      "51.com",
+      "5ch.net",
+      "academia.edu",
+      "activerain",
+      "activerain.com",
+      "activeworlds",
+      "activeworlds.com",
+      "addthis",
+      "addthis.com",
+      "airg.ca",
+      "allnurses.com",
+      "allrecipes.com",
+      "alumniclass",
+      "alumniclass.com",
+      "ameba.jp",
+      "ameblo.jp",
+      "americantowns.com",
+      "amp.reddit.com",
+      "ancestry.com",
+      "anobii",
+      "anobii.com",
+      "answerbag",
+      "answerbag.com",
+      "answers.yahoo.com",
+      "aolanswers",
+      "aolanswers.com",
+      "apps.facebook.com",
+      "ar.pinterest.com",
+      "artstation.com",
+      "askubuntu",
+      "askubuntu.com",
+      "asmallworld.com",
+      "athlinks",
+      "athlinks.com",
+      "away.vk.com",
+      "awe.sm",
+      "b.hatena.ne.jp",
+      "baby-gaga",
+      "babyblog.ru",
+      "badoo",
+      "badoo.com",
+      "bebo",
+      "bebo.com",
+      "beforeitsnews",
+      "beforeitsnews.com",
+      "bharatstudent",
+      "bharatstudent.com",
+      "biip.no",
+      "biswap.org",
+      "bit.ly",
+      "blackcareernetwork.com",
+      "blackplanet",
+      "blackplanet.com",
+      "blip.fm",
+      "blog.com",
+      "blog.feedspot.com",
+      "blog.goo.ne.jp",
+      "blog.naver.com",
+      "blog.yahoo.co.jp",
+      "blogg.no",
+      "bloggang.com",
+      "blogger.com",
+      "blogher",
+      "blogher.com",
+      "bloglines",
+      "bloglines.com",
+      "blogs.com",
+      "blogsome",
+      "blogsome.com",
+      "blogspot",
+      "blogspot.com",
+      "blogster",
+      "blogster.com",
+      "blurtit",
+      "blurtit.com",
+      "bookmarks.yahoo.co.jp",
+      "bookmarks.yahoo.com",
+      "br.pinterest.com",
+      "brightkite",
+      "brightkite.com",
+      "brizzly",
+      "brizzly.com",
+      "business.facebook.com",
+      "buzzfeed",
+      "buzzfeed.com",
+      "buzznet",
+      "buzznet.com",
+      "cafe.naver.com",
+      "cafemom",
+      "camospace",
+      "camospace.com",
+      "canalblog.com",
+      "care.com",
+      "care2",
+      "care2.com",
+      "caringbridge.org",
+      "catster",
+      "catster.com",
+      "cbnt.io",
+      "cellufun",
+      "cellufun.com",
+      "centerblog.net",
+      "chat.zalo.me",
+      "chegg.com",
+      "chicagonow",
+      "chicagonow.com",
+      "chiebukuro.yahoo.co.jp",
+      "classmates",
+      "classmates.com",
+      "classquest",
+      "classquest.com",
+      "co.pinterest.com",
+      "cocolog-nifty",
+      "cocolog-nifty.com",
+      "copainsdavant.linternaute.com",
+      "couchsurfing.org",
+      "cozycot",
+      "cozycot.com",
+      "cross.tv",
+      "crunchyroll",
+      "crunchyroll.com",
+      "cyworld",
+      "cyworld.com",
+      "cz.pinterest.com",
+      "d.hatena.ne.jp",
+      "dailystrength.org",
+      "deluxe.com",
+      "deviantart.com",
+      "dianping",
+      "dianping.com",
+      "digg",
+      "digg.com",
+      "diigo",
+      "diigo.com",
+      "discover.hubpages.com",
+      "disqus",
+      "disqus.com",
+      "dogster",
+      "dogster.com",
+      "dol2day",
+      "dol2day.com",
+      "doostang",
+      "doostang.com",
+      "dopplr",
+      "dopplr.com",
+      "douban",
+      "douban.com",
+      "draft.blogger.com",
+      "draugiem.lv",
+      "drugs-forum",
+      "drugs-forum.com",
+      "dzone.com",
+      "edublogs.org",
+      "elftown",
+      "elftown.com",
+      "epicurious.com",
+      "everforo.com",
+      "exblog.jp",
+      "extole",
+      "extole.com",
+      "facebook",
+      "facebook.com",
+      "faceparty",
+      "faceparty.com",
+      "fandom.com",
+      "fanpop",
+      "fanpop.com",
+      "fark.com",
+      "fb",
+      "fb.me",
+      "fc2",
+      "fc2.com",
+      "feedspot",
+      "feministing",
+      "feministing.com",
+      "filmaffinity",
+      "filmaffinity.com",
+      "flickr",
+      "flickr.com",
+      "flipboard",
+      "flipboard.com",
+      "folkdirect",
+      "folkdirect.com",
+      "foodservice",
+      "foodservice.com",
+      "forums.androidcentral.com",
+      "forums.crackberry.com",
+      "forums.imore.com",
+      "forums.nexopia.com",
+      "forums.webosnation.com",
+      "forums.wpcentral.com",
+      "fotki",
+      "fotki.com",
+      "fotolog",
+      "foursquare",
+      "foursquare.com",
+      "free.facebook.com",
+      "friendfeed",
+      "friendfeed.com",
+      "fruehstueckstreff.org",
+      "fubar",
+      "fubar.com",
+      "gaiaonline",
+      "gaiaonline.com",
+      "gamerdna",
+      "gamerdna.com",
+      "gather.com",
+      "geni.com",
+      "getpocket.com",
+      "glassboard",
+      "glassboard.com",
+      "glassdoor",
+      "glassdoor.com",
+      "godtube",
+      "godtube.com",
+      "goldenline.pl",
+      "goldstar",
+      "goldstar.com",
+      "goo.gl",
+      "gooblog",
+      "goodreads",
+      "google+",
+      "googlegroups.com",
+      "googleplus",
+      "govloop",
+      "govloop.com",
+      "gowalla",
+      "gowalla.com",
+      "gree.jp",
+      "groups.google.com",
+      "gulli.com",
+      "gutefrage.net",
+      "habbo",
+      "habbo.com",
+      "hatena",
+      "hi5",
+      "hi5.com",
+      "hootsuite",
+      "hootsuite.com",
+      "houzz",
+      "houzz.com",
+      "hoverspot",
+      "hoverspot.com",
+      "hr.com",
+      "hu.pinterest.com",
+      "hubculture",
+      "hubculture.com",
+      "hyves.net",
+      "hyves.nl",
+      "ibibo",
+      "ibibo.com",
+      "id.pinterest.com",
+      "identi.ca",
+      "ig",
+      "imageshack",
+      "imageshack.com",
+      "imageshack.us",
+      "imvu",
+      "imvu.com",
+      "in.pinterest.com",
+      "insanejournal",
+      "insanejournal.com",
+      "instagram",
+      "instagram.com",
+      "instapaper",
+      "instapaper.com",
+      "internations.org",
+      "interpals.net",
+      "intherooms",
+      "intherooms.com",
+      "irc-galleria.net",
+      "is.gd",
+      "italki",
+      "italki.com",
+      "jammerdirect",
+      "jammerdirect.com",
+      "jappy.com",
+      "jappy.de",
+      "kaboodle.com",
+      "kakao",
+      "kakao.com",
+      "kakaocorp.com",
+      "kaneva",
+      "kaneva.com",
+      "kin.naver.com",
+      "l.facebook.com",
+      "l.instagram.com",
+      "l.messenger.com",
+      "last.fm",
+      "librarything",
+      "librarything.com",
+      "lifestream.aol.com",
+      "line",
+      "line.me",
+      "linkedin",
+      "listal",
+      "listal.com",
+      "listography",
+      "listography.com",
+      "livedoor.com",
+      "livedoorblog",
+      "livejournal",
+      "livejournal.com",
+      "lm.facebook.com",
+      "lnkd.in",
+      "m.blog.naver.com",
+      "m.cafe.naver.com",
+      "m.facebook.com",
+      "m.kin.naver.com",
+      "m.vk.com",
+      "m.yelp.com",
+      "mbga.jp",
+      "meetin.org",
+      "meetup",
+      "meetup.com",
+      "meinvz.net",
+      "meneame.net",
+      "menuism.com",
+      "messages.google.com",
+      "messages.yahoo.co.jp",
+      "messenger",
+      "messenger.com",
+      "mix.com",
+      "mixi.jp",
+      "mobile.facebook.com",
+      "mocospace",
+      "mocospace.com",
+      "mouthshut",
+      "mouthshut.com",
+      "movabletype",
+      "movabletype.com",
+      "mubi",
+      "mubi.com",
+      "my.opera.com",
+      "myanimelist.net",
+      "myheritage",
+      "myheritage.com",
+      "mylife",
+      "mylife.com",
+      "mymodernmet",
+      "mymodernmet.com",
+      "myspace",
+      "myspace.com",
+      "netvibes",
+      "netvibes.com",
+      "news.ycombinator.com",
+      "newsshowcase",
+      "nexopia",
+      "ngopost.org",
+      "niconico",
+      "nicovideo.jp",
+      "nightlifelink",
+      "nightlifelink.com",
+      "ning",
+      "ning.com",
+      "nl.pinterest.com",
+      "odnoklassniki.ru",
+      "odnoklassniki.ua",
+      "okwave.jp",
+      "old.reddit.com",
+      "oneworldgroup.org",
+      "onstartups",
+      "onstartups.com",
+      "opendiary",
+      "opendiary.com",
+      "oshiete.goo.ne.jp",
+      "out.reddit.com",
+      "over-blog.com",
+      "overblog.com",
+      "paper.li",
+      "partyflock.nl",
+      "photobucket",
+      "photobucket.com",
+      "pinboard",
+      "pingsta",
+      "pingsta.com",
+      "pinterest",
+      "pinterest.at",
+      "pinterest.ca",
+      "pinterest.ch",
+      "pinterest.cl",
+      "pinterest.co.kr",
+      "pinterest.co.uk",
+      "pinterest.com",
+      "pinterest.com.au",
+      "pinterest.com.mx",
+      "pinterest.de",
+      "pinterest.es",
+      "pinterest.fr",
+      "pinterest.it",
+      "pinterest.jp",
+      "pinterest.nz",
+      "pinterest.ph",
+      "pinterest.pt",
+      "pinterest.ru",
+      "pinterest.se",
+      "pixiv.net",
+      "pl.pinterest.com",
+      "playahead.se",
+      "plurk",
+      "plus.google.com",
+      "plus.url.google.com",
+      "pocket.co",
+      "posterous",
+      "posterous.com",
+      "pro.homeadvisor.com",
+      "pulse.yahoo.com",
+      "qapacity",
+      "qapacity.com",
+      "quechup",
+      "quechup.com",
+      "quora",
+      "quora.com",
+      "qzone.qq.com",
+      "ravelry",
+      "ravelry.com",
+      "reddit",
+      "reddit.com",
+      "redux",
+      "redux.com",
+      "renren",
+      "renren.com",
+      "researchgate.net",
+      "reunion",
+      "reverbnation",
+      "reverbnation.com",
+      "rtl.de",
+      "ryze",
+      "ryze.com",
+      "salespider",
+      "salespider.com",
+      "scoop.it",
+      "screenrant",
+      "screenrant.com",
+      "scribd",
+      "scribd.com",
+      "scvngr",
+      "scvngr.com",
+      "secondlife",
+      "secondlife.com",
+      "serverfault",
+      "serverfault.com",
+      "shareit",
+      "sharethis",
+      "sharethis.com",
+      "shvoong.com",
+      "sites.google.com",
+      "skype",
+      "skyrock",
+      "skyrock.com",
+      "slashdot.org",
+      "slideshare.net",
+      "smartnews.com",
+      "snapchat",
+      "snapchat.com",
+      "social",
+      "sociallife.com.br",
+      "socialvibe",
+      "socialvibe.com",
+      "spoke",
+      "spoke.com",
+      "spruz",
+      "spruz.com",
+      "ssense.com",
+      "stackapps",
+      "stackapps.com",
+      "stackexchange",
+      "stackexchange.com",
+      "stackoverflow",
+      "stackoverflow.com",
+      "stardoll.com",
+      "stickam",
+      "stickam.com",
+      "studivz.net",
+      "suomi24.fi",
+      "superuser",
+      "superuser.com",
+      "sweeva",
+      "sweeva.com",
+      "t.co",
+      "t.me",
+      "tagged",
+      "tagged.com",
+      "taggedmail.com",
+      "talkbiznow",
+      "talkbiznow.com",
+      "taringa.net",
+      "techmeme",
+      "techmeme.com",
+      "tencent",
+      "tencent.com",
+      "tiktok",
+      "tiktok.com",
+      "tinyurl",
+      "tinyurl.com",
+      "toolbox",
+      "toolbox.com",
+      "touch.facebook.com",
+      "tr.pinterest.com",
+      "travellerspoint",
+      "travellerspoint.com",
+      "tripadvisor",
+      "tripadvisor.com",
+      "trombi",
+      "trombi.com",
+      "trustpilot",
+      "tudou",
+      "tudou.com",
+      "tuenti.com",
+      "tumblr",
+      "tumblr.com",
+      "tweetdeck",
+      "tweetdeck.com",
+      "twitter",
+      "twitter.com",
+      "twoo.com",
+      "typepad",
+      "typepad.com",
+      "unblog.fr",
+      "urbanspoon.com",
+      "ushareit.com",
+      "ushi.cn",
+      "vampirefreaks",
+      "vampirefreaks.com",
+      "vampirerave",
+      "vampirerave.com",
+      "video.ibm.com",
+      "vk.com",
+      "vkontakte.ru",
+      "wakoopa",
+      "wakoopa.com",
+      "wattpad",
+      "wattpad.com",
+      "web.facebook.com",
+      "web.skype.com",
+      "webshots",
+      "webshots.com",
+      "wechat",
+      "wechat.com",
+      "weebly",
+      "weebly.com",
+      "weibo",
+      "weibo.com",
+      "wer-weiss-was.de",
+      "weread",
+      "weread.com",
+      "whatsapp.com",
+      "wiki.answers.com",
+      "wikihow.com",
+      "wikitravel.org",
+      "woot.com",
+      "wordpress",
+      "wordpress.com",
+      "wordpress.org",
+      "xanga",
+      "xanga.com",
+      "xing",
+      "xing.com",
+      "yahoo-mbga.jp",
+      "yammer",
+      "yammer.com",
+      "yelp",
+      "yelp.com",
+      "youroom.in",
+      "za.pinterest.com",
+      "zalo",
+      "zoo.gr",
+      "zooppa",
+      "zooppa.com"
+    ],
+    "video": [
+      "\fiqiyi.com",
+      "blog.twitch.tv",
+      "crackle",
+      "crackle.com",
+      "curiositystream",
+      "curiositystream.com",
+      "d.tube",
+      "dailymotion",
+      "dailymotion.com",
+      "dashboard.twitch.tv",
+      "disneyplus",
+      "disneyplus.com",
+      "fast.wistia.net",
+      "help.hulu.com",
+      "help.netflix.com",
+      "hulu",
+      "hulu.com",
+      "id.twitch.tv",
+      "iq.com",
+      "iqiyi",
+      "jobs.netflix.com",
+      "justin.tv",
+      "m.twitch.tv",
+      "m.youtube.com",
+      "music.youtube.com",
+      "netflix",
+      "netflix.com",
+      "player.twitch.tv",
+      "player.vimeo.com",
+      "ted",
+      "ted.com",
+      "twitch",
+      "twitch.tv",
+      "utreon",
+      "utreon.com",
+      "veoh",
+      "veoh.com",
+      "viadeo.journaldunet.com",
+      "vimeo",
+      "vimeo.com",
+      "wistia",
+      "wistia.com",
+      "youku",
+      "youku.com",
+      "youtube",
+      "youtube.com"
+    ],
+    "shopping": [
+      "\fnl.shopping.net",
+      "aax-us-east.amazon-adsystem.com",
+      "aax.amazon-adsystem.com",
+      "alibaba",
+      "alibaba.com",
+      "amazon",
+      "amazon.co.uk",
+      "amazon.com",
+      "apps.shopify.com",
+      "checkout.shopify.com",
+      "checkout.stripe.com",
+      "cr.shopping.naver.com",
+      "cr2.shopping.naver.com",
+      "ebay",
+      "ebay.co.uk",
+      "ebay.com",
+      "ebay.com.au",
+      "ebay.de",
+      "etsy",
+      "etsy.com",
+      "igshopping",
+      "m.alibaba.com",
+      "m.shopping.naver.com",
+      "mercadolibre",
+      "mercadolibre.com",
+      "mercadolibre.com.ar",
+      "mercadolibre.com.mx",
+      "message.alibaba.com",
+      "msearch.shopping.naver.com",
+      "no.shopping.net",
+      "offer.alibaba.com",
+      "one.walmart.com",
+      "order.shopping.yahoo.co.jp",
+      "partners.shopify.com",
+      "s3.amazonaws.com",
+      "se.shopping.net",
+      "shop.app",
+      "shopify",
+      "shopify.com",
+      "shopping.naver.com",
+      "shopping.yahoo.co.jp",
+      "shopping.yahoo.com",
+      "shopzilla",
+      "shopzilla.com",
+      "simplycodes.com",
+      "store.shopping.yahoo.co.jp",
+      "stripe",
+      "stripe.com",
+      "uk.shopping.net",
+      "walmart",
+      "walmart.com"
+    ]
+  },
+  "conteudos": [
+    {
+      "slug": "botao-principal",
+      "rotulo": "Botão principal",
+      "grupo": "E-mail"
+    },
+    {
+      "slug": "link-texto",
+      "rotulo": "Link no texto",
+      "grupo": "E-mail"
+    },
+    {
+      "slug": "banner",
+      "rotulo": "Banner",
+      "grupo": "E-mail"
+    },
+    {
+      "slug": "imagem",
+      "rotulo": "Imagem",
+      "grupo": "E-mail"
+    },
+    {
+      "slug": "rodape",
+      "rotulo": "Rodapé",
+      "grupo": "E-mail"
+    },
+    {
+      "slug": "assinatura",
+      "rotulo": "Assinatura",
+      "grupo": "E-mail"
+    },
+    {
+      "slug": "ps",
+      "rotulo": "P.S.",
+      "grupo": "E-mail"
+    },
+    {
+      "slug": "link-bio",
+      "rotulo": "Link na bio",
+      "grupo": "Redes sociais"
+    },
+    {
+      "slug": "story-link",
+      "rotulo": "Link no story",
+      "grupo": "Redes sociais"
+    },
+    {
+      "slug": "story-sticker",
+      "rotulo": "Figurinha de link no story",
+      "grupo": "Redes sociais"
+    },
+    {
+      "slug": "post-texto",
+      "rotulo": "Link na legenda do post",
+      "grupo": "Redes sociais"
+    },
+    {
+      "slug": "carrossel",
+      "rotulo": "Carrossel",
+      "grupo": "Redes sociais"
+    },
+    {
+      "slug": "reels",
+      "rotulo": "Reels",
+      "grupo": "Redes sociais"
+    },
+    {
+      "slug": "comentario-fixado",
+      "rotulo": "Comentário fixado",
+      "grupo": "Redes sociais"
+    },
+    {
+      "slug": "perfil",
+      "rotulo": "Perfil",
+      "grupo": "Redes sociais"
+    },
+    {
+      "slug": "descricao",
+      "rotulo": "Descrição do vídeo",
+      "grupo": "Vídeo e áudio"
+    },
+    {
+      "slug": "card",
+      "rotulo": "Card do vídeo",
+      "grupo": "Vídeo e áudio"
+    },
+    {
+      "slug": "tela-final",
+      "rotulo": "Tela final",
+      "grupo": "Vídeo e áudio"
+    },
+    {
+      "slug": "comentario-fixado-video",
+      "rotulo": "Comentário fixado no vídeo",
+      "grupo": "Vídeo e áudio"
+    },
+    {
+      "slug": "show-notes",
+      "rotulo": "Notas do episódio (show notes)",
+      "grupo": "Vídeo e áudio"
+    },
+    {
+      "slug": "artigo-convidado",
+      "rotulo": "Artigo convidado",
+      "grupo": "Site e parceiros"
+    },
+    {
+      "slug": "banner-parceiro",
+      "rotulo": "Banner em site parceiro",
+      "grupo": "Site e parceiros"
+    },
+    {
+      "slug": "botao-parceiro",
+      "rotulo": "Botão em site parceiro",
+      "grupo": "Site e parceiros"
+    },
+    {
+      "slug": "link-rodape-parceiro",
+      "rotulo": "Link no rodapé do parceiro",
+      "grupo": "Site e parceiros"
+    },
+    {
+      "slug": "anuncio-a",
+      "rotulo": "Anúncio A",
+      "grupo": "Mídia paga"
+    },
+    {
+      "slug": "anuncio-b",
+      "rotulo": "Anúncio B",
+      "grupo": "Mídia paga"
+    },
+    {
+      "slug": "video-15s",
+      "rotulo": "Vídeo de 15 s",
+      "grupo": "Mídia paga"
+    },
+    {
+      "slug": "video-30s",
+      "rotulo": "Vídeo de 30 s",
+      "grupo": "Mídia paga"
+    },
+    {
+      "slug": "imagem-estatica",
+      "rotulo": "Imagem estática",
+      "grupo": "Mídia paga"
+    },
+    {
+      "slug": "carrossel-pago",
+      "rotulo": "Carrossel pago",
+      "grupo": "Mídia paga"
+    },
+    {
+      "slug": "qr-code",
+      "rotulo": "QR code",
+      "grupo": "Offline e eventos"
+    },
+    {
+      "slug": "slide",
+      "rotulo": "Slide de apresentação",
+      "grupo": "Offline e eventos"
+    },
+    {
+      "slug": "material-impresso",
+      "rotulo": "Material impresso",
+      "grupo": "Offline e eventos"
+    },
+    {
+      "slug": "cracha",
+      "rotulo": "Crachá",
+      "grupo": "Offline e eventos"
+    },
+    {
+      "slug": "palco",
+      "rotulo": "Chamada no palco",
+      "grupo": "Offline e eventos"
+    }
+  ],
+  "regras_conteudo": "utm_content diz a posição ou o criativo do link dentro da peça (não o canal). Teste A/B: sufixo -a/-b no conteúdo (ex.: banner-a, banner-b)."
+}
